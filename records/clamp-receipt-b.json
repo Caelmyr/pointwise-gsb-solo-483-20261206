@@ -1,0 +1,163 @@
+{
+  "kind": "surge-clamp-receipt/v1",
+  "receiptId": "RCPT-JC-483-B-SEND-LB-483-L-21CLK",
+  "issuedAt": "2026-12-06T07:21:37.805Z",
+  "station": {
+    "stationId": "CLAMP-B-483",
+    "serial": "JC-483-B",
+    "label": "Clamp bench B (乙台)"
+  },
+  "sendRef": {
+    "sendId": "SEND-LB-483-L-21CLK",
+    "runId": "TEE-GSB483-2-21CLK",
+    "sourceId": "GSB-483-2-SRC",
+    "branch": "long",
+    "branchSerial": "LB-483-L",
+    "upperLimit": 6.1,
+    "upperLimitQualified": true
+  },
+  "rule": {
+    "threshold": 5.8,
+    "consecutive": 2,
+    "includeStartup": true
+  },
+  "startupMark": {
+    "stationId": "CLAMP-B-483",
+    "serial": "JC-483-B",
+    "startupMarkTick": 9,
+    "markKind": "confirmed-plateau start marker",
+    "readingAtMark": 6,
+    "readMethod": "station marker read against the sealed send clock"
+  },
+  "window": {
+    "ticks": [
+      9,
+      10
+    ],
+    "readings": [
+      {
+        "tick": 9,
+        "pressure": 6,
+        "meets58": true
+      },
+      {
+        "tick": 10,
+        "pressure": 4.166666666666666,
+        "meets58": false
+      }
+    ],
+    "bothAtLeast58": false
+  },
+  "firstInsufficientTickFromStartup": 10,
+  "firstInsufficientReading": 4.166666666666666,
+  "firstInsufficientTickOverall": 1,
+  "decision": "pending-supplement",
+  "disposition": "The two-clock window straddles a sub-5.8 clock; readings are not aligned with the sealed source; hold for supplementation.",
+  "readings": [
+    {
+      "tick": 1,
+      "pressure": 4,
+      "meets58": false
+    },
+    {
+      "tick": 2,
+      "pressure": 4,
+      "meets58": false
+    },
+    {
+      "tick": 3,
+      "pressure": 4,
+      "meets58": false
+    },
+    {
+      "tick": 4,
+      "pressure": 4,
+      "meets58": false
+    },
+    {
+      "tick": 5,
+      "pressure": 4,
+      "meets58": false
+    },
+    {
+      "tick": 6,
+      "pressure": 5.5,
+      "meets58": false
+    },
+    {
+      "tick": 7,
+      "pressure": 5.5,
+      "meets58": false
+    },
+    {
+      "tick": 8,
+      "pressure": 6,
+      "meets58": true
+    },
+    {
+      "tick": 9,
+      "pressure": 6,
+      "meets58": true
+    },
+    {
+      "tick": 10,
+      "pressure": 4.166666666666666,
+      "meets58": false
+    },
+    {
+      "tick": 11,
+      "pressure": 4.166666666666666,
+      "meets58": false
+    },
+    {
+      "tick": 12,
+      "pressure": 3.388888888888889,
+      "meets58": false
+    },
+    {
+      "tick": 13,
+      "pressure": 3.388888888888889,
+      "meets58": false
+    },
+    {
+      "tick": 14,
+      "pressure": 3.6782407407407405,
+      "meets58": false
+    },
+    {
+      "tick": 15,
+      "pressure": 3.6782407407407405,
+      "meets58": false
+    },
+    {
+      "tick": 16,
+      "pressure": 3.981867283950617,
+      "meets58": false
+    },
+    {
+      "tick": 17,
+      "pressure": 3.981867283950617,
+      "meets58": false
+    },
+    {
+      "tick": 18,
+      "pressure": 4.005722736625515,
+      "meets58": false
+    },
+    {
+      "tick": 19,
+      "pressure": 4.005722736625515,
+      "meets58": false
+    },
+    {
+      "tick": 20,
+      "pressure": 3.97525505829904,
+      "meets58": false
+    },
+    {
+      "tick": 21,
+      "pressure": 3.97525505829904,
+      "meets58": false
+    }
+  ]
+}

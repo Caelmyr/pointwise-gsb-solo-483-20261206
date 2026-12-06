@@ -5,6 +5,9 @@ main{max-width:1170px;margin:auto;padding:20px 18px 36px}.lead h1{font-size:clam
 .layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:15px;align-items:start}.layout section{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:16px;min-width:0}
 h2{font-size:19px;margin:0 0 9px}p{font-size:14px;color:var(--soft);margin:0 0 10px}#status{min-height:1.4em;margin:10px 0 0}.key{font-family:monospace;overflow-wrap:anywhere}
 button,.file,select{border:1px solid #69778a;background:#313c49;color:#f7e6d6;border-radius:5px;padding:7px 9px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+a.file{text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+a.file.tee-entry{border-color:#8a6a2f;background:#3a2f18;color:#f3d29a}
+a.file.tee-entry:hover{background:#4a3c1f}
 button:hover,.file:hover{background:#445364}button:disabled{opacity:.43;cursor:default}button:focus-visible,select:focus-visible,.file:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 #open{width:0;height:0;position:absolute;opacity:0}#open:focus-visible{width:1px;height:1px}.file:has(+ #open:focus-visible){outline:2px solid var(--amber)}
 select{margin:0 6px 9px 0}section label{display:block;font-size:13px;margin:0 0 4px;color:var(--soft)}

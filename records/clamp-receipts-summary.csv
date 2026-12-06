@@ -1,0 +1,3 @@
+receiptId,station,serial,sendId,sourceId,startupMarkTick,windowTicks,windowReadings,bothAtLeast58,decision,firstInsufficientTick
+RCPT-JC-483-A-SEND-LB-483-L-21CLK,CLAMP-A-483,JC-483-A,SEND-LB-483-L-21CLK,GSB-483-2-SRC,8,8|9,6|6,1,accepted,10
+RCPT-JC-483-B-SEND-LB-483-L-21CLK,CLAMP-B-483,JC-483-B,SEND-LB-483-L-21CLK,GSB-483-2-SRC,9,9|10,6|4.166666667,0,pending-supplement,10

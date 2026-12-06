@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310161d'/%3E%3Cpath d='M5 16h13M18 16l-6-6M18 16l-6 6M27 7v18' stroke='%23e9aa62' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>Surge Pipe · 三通双支供流交班台</title>
+<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="tee.css">
+<script type="module" src="src/tee-app.mjs"></script>
+</head>
+<body>
+<header class="mast">
+  <strong><span aria-hidden="true">⑂</span> Surge Pipe · Tee Handover</strong>
+  <div class="actions">
+    <a class="file" href="index.html">← 原普通页 Original lab</a>
+    <a class="file" href="records/tee-order-sheet.md" target="_blank" rel="noopener">交班留单 .md</a>
+    <a class="file" href="records/handover.json" target="_blank" rel="noopener">handover.json</a>
+    <a class="file" href="records/clamp-receipt-a.json" target="_blank" rel="noopener">夹台甲收件</a>
+    <a class="file" href="records/clamp-receipt-b.json" target="_blank" rel="noopener">夹台乙收件</a>
+  </div>
+</header>
+<main>
+  <section class="lead">
+    <h1>三通双支供流工作台</h1>
+    <p>同一张已按原台封存的合格出管，经新台把“远端实压 − 基压 4”逐钟变成干管入射波，接一只同时向短支（一程 1 钟）、长支（一程 2 钟）供流的三通。干管导纳 1，两支导纳在 1/4、1/2、3/4、1 中锁定一套；两支末帽压力反射系数均为 +1/2。本页展示本次按规实走的 <b>(Y短, Y长) = (1, 1)</b> 班次、16 组合的 Pareto 取舍、钟 6 首次回波后的检查点保存重开证据，以及两只夹台对同一次长支发件的独立收件。页面内的组合试走是浏览器预演，<b>不计入实钟</b>。</p>
+    <div id="banner" class="banner" role="status">正在读取 records/handover.json …</div>
+  </section>
+
+  <div class="layout tee-layout">
+    <section class="span-2">
+      <h2>① 采用班次 (1,1)：实波程与支末压力</h2>
+      <div class="metrics" id="adopted-metrics"></div>
+      <div class="clockbar">
+        <button id="clk-prev" type="button">◀ 上一钟</button>
+        <span class="clk-read">实钟 <b id="clk-now">8</b> / 21</span>
+        <button id="clk-next" type="button">下一钟 ▶</button>
+        <button id="clk-play" type="button">▶ 播放</button>
+        <button id="clk-first-return" type="button">跳到首次支波回三通（钟 6）</button>
+        <label class="range-label">钟 <input id="clk-range" type="range" min="1" max="21" value="8" aria-label="选择实钟"></label>
+      </div>
+      <div class="canvas-grid">
+        <canvas id="tee-canvas" width="760" height="270" role="img" aria-label="三通与两支在所选时钟的波程示意"></canvas>
+        <canvas id="chart-canvas" width="760" height="250" role="img" aria-label="21 钟两支末实压与 3 至 6.35 带、5.90/6.10 收紧限、5.8 夹台阈"></canvas>
+      </div>
+      <p class="legend"><span class="dot amber"></span> 压力波/短支　<span class="dot blue"></span> 长支/回程　<span class="dot red"></span> 不够 5.8　虚线：收紧上限 5.90 / 6.10 与夹台阈 5.8</p>
+      <div class="scroll wide-scroll"><table id="ledger-table"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>② 原台源封 → 干管入射</h2>
+      <div id="source-card" class="card-box"></div>
+    </section>
+
+    <section>
+      <h2>③ 16 组合枚举与 Pareto 取舍</h2>
+      <p class="hint">点击任一行，可在 ④ 用同一物理模块做浏览器预演（分析/预演，不是正式实钟）。</p>
+      <div class="scroll combo-scroll"><table id="combo-table"><thead></thead><tbody></tbody></table></div>
+      <div id="decision-notes" class="card-box"></div>
+    </section>
+
+    <section>
+      <h2>④ 浏览器组合预演（不当实钟）</h2>
+      <div class="drive-row">
+        <label>短支导纳 Y<sub>s</sub>
+          <select id="sim-ys"><option value="0.25">1/4</option><option value="0.5">1/2</option><option value="0.75">3/4</option><option value="1" selected>1</option></select>
+        </label>
+        <label>长支导纳 Y<sub>l</sub>
+          <select id="sim-yl"><option value="0.25">1/4</option><option value="0.5">1/2</option><option value="0.75">3/4</option><option value="1" selected>1</option></select>
+        </label>
+        <button id="sim-run" type="button">走 21 钟（预演）</button>
+      </div>
+      <div id="sim-result" class="card-box">尚未预演。正式采用件来自 Node 检查点流程，见 ①。</div>
+      <canvas id="sim-chart" width="560" height="200" class="sim-canvas" role="img" aria-label="预演组合两支末压曲线"></canvas>
+    </section>
+
+    <section>
+      <h2>⑤ 保存重开证据（真实走钟边界）</h2>
+      <div id="checkpoint-card" class="card-box"></div>
+    </section>
+
+    <section class="span-2">
+      <h2>⑥ 两只夹台的独立收件 · 同一次实际发件</h2>
+      <p class="hint">夹台只按记录核收，不改变发件管压。规则：含启动钟在内的连续两个实钟都读到 ≥ 5.8 才接用；读数与源封不齐先待补。</p>
+      <div class="clamp-grid" id="clamp-cards"></div>
+      <div class="scroll"><table id="clamp-table"><thead></thead><tbody></tbody></table></div>
+    </section>
+
+    <section class="span-2">
+      <h2>⑦ 交班留单 <code>records/tee-order-sheet.md</code></h2>
+      <details open><summary class="sheet-summary">展开 / 收起完整留单（与磁盘文件同源）</summary><div id="sheet-view" class="sheet-view">正在加载留单…</div></details>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p>复跑（项目根）：<code>node tools/tee-shift.mjs source</code> → <code>enumerate</code> → <code>checkpoint</code>（钟 6 后存盘）→ 新进程 <code>continue</code>（走完 21 钟）→ <code>clamps</code> → <code>sheet</code>；或 <code>node tools/tee-shift.mjs all</code>（continue 以子进程执行）。</p>
+    <p>测试：<code>node --test test/surge.test.mjs test/tee.test.mjs</code>　·　服务：项目根执行 <code>python3 -m http.server 8000</code>，原页 <a href="index.html">index.html</a> 照常使用。</p>
+  </footer>
+</main>
+</body>
+</html>

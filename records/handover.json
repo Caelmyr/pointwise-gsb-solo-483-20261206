@@ -1,0 +1,653 @@
+{
+  "generatedAt": "2026-12-06T07:22:32.738Z",
+  "workOrder": "gsb_solo_483_2 / Surge Pipe three-way tee handover",
+  "server": {
+    "root": "/workspace",
+    "url": "http://localhost:8000/",
+    "page": "tee.html",
+    "original": "index.html"
+  },
+  "source": {
+    "identity": "GSB-483-2-SRC",
+    "cap": "hard",
+    "volume": 4,
+    "series": [
+      4,
+      4,
+      4,
+      5.5,
+      5.5,
+      5.5,
+      5.5,
+      4,
+      4,
+      3.625,
+      3.625,
+      3.625,
+      3.625
+    ],
+    "driver": [
+      0,
+      0,
+      0,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      0,
+      0,
+      -0.375,
+      -0.375,
+      -0.375,
+      -0.375
+    ],
+    "fingerprint": "c202e0c35f32c7e38a85a6289855dbdb9f1fbc257d015f9b9987c9b5fba8ee80",
+    "archiveFile": "records/original-sealed-run.json",
+    "witnessFile": "records/source-witness.json"
+  },
+  "constants": {
+    "base": 4,
+    "horizon": 21,
+    "sourceClocks": 13,
+    "trunkAdmittance": 1,
+    "short": {
+      "key": "short",
+      "label": "Short branch",
+      "serial": "SB-483-S",
+      "oneWay": 1,
+      "capR": 0.5
+    },
+    "long": {
+      "key": "long",
+      "label": "Long branch",
+      "serial": "LB-483-L",
+      "oneWay": 2,
+      "capR": 0.5
+    },
+    "admittanceChoices": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "pressureMin": 3,
+    "pressureMax": 6.35,
+    "energyMin": 2.5,
+    "tightMax": {
+      "short": 5.9,
+      "long": 6.1
+    },
+    "clampThreshold": 5.8
+  },
+  "enumerationFile": "records/combo-enumeration.json",
+  "paretoFront": [
+    {
+      "short": 1,
+      "long": 0.75
+    },
+    {
+      "short": 1,
+      "long": 1
+    }
+  ],
+  "adopted": {
+    "combo": {
+      "yShort": 1,
+      "yLong": 1
+    },
+    "runId": "TEE-GSB483-2-21CLK",
+    "sendId": "SEND-LB-483-L-21CLK",
+    "recordFile": "records/tee-run-final.json",
+    "csvFile": "records/tee-run.csv",
+    "checkpointFile": "records/tee-checkpoint.json",
+    "checkpoint": {
+      "stopTick": 6,
+      "nextTick": 7,
+      "firstReturn": {
+        "tick": 6,
+        "port": "short",
+        "aShort": 0.5,
+        "aLong": 0
+      },
+      "sourceFingerprint": "c202e0c35f32c7e38a85a6289855dbdb9f1fbc257d015f9b9987c9b5fba8ee80",
+      "createdAt": "2026-12-06T07:18:57.586Z",
+      "reopenedAt": "2026-12-06T07:20:53.395Z"
+    },
+    "metrics": {
+      "horizon": 21,
+      "yShort": 1,
+      "yLong": 1,
+      "returnPeak": 0.634259259,
+      "mainReturnPeakAbs": 0.634259259,
+      "tipShort": {
+        "min": 3.640046296,
+        "max": 5.5
+      },
+      "tipLong": {
+        "min": 3.388888889,
+        "max": 6
+      },
+      "energyShort": 2.742577207,
+      "energyLong": 4.503824964,
+      "weakEnergy": 2.742577207,
+      "inBand21": true,
+      "energyMeet": true,
+      "compliant": true,
+      "tightShortOk": true,
+      "tightLongOk": true
+    },
+    "rows": [
+      {
+        "tick": 1,
+        "aM": 0,
+        "bM": 0,
+        "aS": 0,
+        "bS": 0,
+        "aL": 0,
+        "bL": 0,
+        "teePressure": 4,
+        "capInShort": 0,
+        "capReflShort": 0,
+        "tipShort": 4,
+        "capInLong": 0,
+        "capReflLong": 0,
+        "tipLong": 4
+      },
+      {
+        "tick": 2,
+        "aM": 0,
+        "bM": 0,
+        "aS": 0,
+        "bS": 0,
+        "aL": 0,
+        "bL": 0,
+        "teePressure": 4,
+        "capInShort": 0,
+        "capReflShort": 0,
+        "tipShort": 4,
+        "capInLong": 0,
+        "capReflLong": 0,
+        "tipLong": 4
+      },
+      {
+        "tick": 3,
+        "aM": 0,
+        "bM": 0,
+        "aS": 0,
+        "bS": 0,
+        "aL": 0,
+        "bL": 0,
+        "teePressure": 4,
+        "capInShort": 0,
+        "capReflShort": 0,
+        "tipShort": 4,
+        "capInLong": 0,
+        "capReflLong": 0,
+        "tipLong": 4
+      },
+      {
+        "tick": 4,
+        "aM": 1.5,
+        "bM": -0.5,
+        "aS": 0,
+        "bS": 1,
+        "aL": 0,
+        "bL": 1,
+        "teePressure": 5,
+        "capInShort": 0,
+        "capReflShort": 0,
+        "tipShort": 4,
+        "capInLong": 0,
+        "capReflLong": 0,
+        "tipLong": 4
+      },
+      {
+        "tick": 5,
+        "aM": 1.5,
+        "bM": -0.5,
+        "aS": 0,
+        "bS": 1,
+        "aL": 0,
+        "bL": 1,
+        "teePressure": 5,
+        "capInShort": 1,
+        "capReflShort": 0.5,
+        "tipShort": 5.5,
+        "capInLong": 0,
+        "capReflLong": 0,
+        "tipLong": 4
+      },
+      {
+        "tick": 6,
+        "aM": 1.5,
+        "bM": -0.166666667,
+        "aS": 0.5,
+        "bS": 0.833333333,
+        "aL": 0,
+        "bL": 1.333333333,
+        "teePressure": 5.333333333,
+        "capInShort": 1,
+        "capReflShort": 0.5,
+        "tipShort": 5.5,
+        "capInLong": 1,
+        "capReflLong": 0.5,
+        "tipLong": 5.5
+      },
+      {
+        "tick": 7,
+        "aM": 1.5,
+        "bM": -0.166666667,
+        "aS": 0.5,
+        "bS": 0.833333333,
+        "aL": 0,
+        "bL": 1.333333333,
+        "teePressure": 5.333333333,
+        "capInShort": 0.833333333,
+        "capReflShort": 0.416666667,
+        "tipShort": 5.25,
+        "capInLong": 1,
+        "capReflLong": 0.5,
+        "tipLong": 5.5
+      },
+      {
+        "tick": 8,
+        "aM": 0,
+        "bM": 0.611111111,
+        "aS": 0.416666667,
+        "bS": 0.194444444,
+        "aL": 0.5,
+        "bL": 0.111111111,
+        "teePressure": 4.611111111,
+        "capInShort": 0.833333333,
+        "capReflShort": 0.416666667,
+        "tipShort": 5.25,
+        "capInLong": 1.333333333,
+        "capReflLong": 0.666666667,
+        "tipLong": 6
+      },
+      {
+        "tick": 9,
+        "aM": 0,
+        "bM": 0.611111111,
+        "aS": 0.416666667,
+        "bS": 0.194444444,
+        "aL": 0.5,
+        "bL": 0.111111111,
+        "teePressure": 4.611111111,
+        "capInShort": 0.194444444,
+        "capReflShort": 0.097222222,
+        "tipShort": 4.291666667,
+        "capInLong": 1.333333333,
+        "capReflLong": 0.666666667,
+        "tipLong": 6
+      },
+      {
+        "tick": 10,
+        "aM": -0.375,
+        "bM": 0.634259259,
+        "aS": 0.097222222,
+        "bS": 0.162037037,
+        "aL": 0.666666667,
+        "bL": -0.407407407,
+        "teePressure": 4.259259259,
+        "capInShort": 0.194444444,
+        "capReflShort": 0.097222222,
+        "tipShort": 4.291666667,
+        "capInLong": 0.111111111,
+        "capReflLong": 0.055555556,
+        "tipLong": 4.166666667
+      },
+      {
+        "tick": 11,
+        "aM": -0.375,
+        "bM": 0.634259259,
+        "aS": 0.097222222,
+        "bS": 0.162037037,
+        "aL": 0.666666667,
+        "bL": -0.407407407,
+        "teePressure": 4.259259259,
+        "capInShort": 0.162037037,
+        "capReflShort": 0.081018519,
+        "tipShort": 4.243055556,
+        "capInLong": 0.111111111,
+        "capReflLong": 0.055555556,
+        "tipLong": 4.166666667
+      },
+      {
+        "tick": 12,
+        "aM": -0.375,
+        "bM": 0.216049383,
+        "aS": 0.081018519,
+        "bS": -0.239969136,
+        "aL": 0.055555556,
+        "bL": -0.214506173,
+        "teePressure": 3.841049383,
+        "capInShort": 0.162037037,
+        "capReflShort": 0.081018519,
+        "tipShort": 4.243055556,
+        "capInLong": -0.407407407,
+        "capReflLong": -0.203703704,
+        "tipLong": 3.388888889
+      },
+      {
+        "tick": 13,
+        "aM": -0.375,
+        "bM": 0.216049383,
+        "aS": 0.081018519,
+        "bS": -0.239969136,
+        "aL": 0.055555556,
+        "bL": -0.214506173,
+        "teePressure": 3.841049383,
+        "capInShort": -0.239969136,
+        "capReflShort": -0.119984568,
+        "tipShort": 3.640046296,
+        "capInLong": -0.407407407,
+        "capReflLong": -0.203703704,
+        "tipLong": 3.388888889
+      },
+      {
+        "tick": 14,
+        "aM": 0,
+        "bM": -0.215792181,
+        "aS": -0.119984568,
+        "bS": -0.095807613,
+        "aL": -0.203703704,
+        "bL": -0.012088477,
+        "teePressure": 3.784207819,
+        "capInShort": -0.239969136,
+        "capReflShort": -0.119984568,
+        "tipShort": 3.640046296,
+        "capInLong": -0.214506173,
+        "capReflLong": -0.107253086,
+        "tipLong": 3.678240741
+      },
+      {
+        "tick": 15,
+        "aM": 0,
+        "bM": -0.215792181,
+        "aS": -0.119984568,
+        "bS": -0.095807613,
+        "aL": -0.203703704,
+        "bL": -0.012088477,
+        "teePressure": 3.784207819,
+        "capInShort": -0.095807613,
+        "capReflShort": -0.047903807,
+        "tipShort": 3.85628858,
+        "capInLong": -0.214506173,
+        "capReflLong": -0.107253086,
+        "tipLong": 3.678240741
+      },
+      {
+        "tick": 16,
+        "aM": 0,
+        "bM": -0.103437929,
+        "aS": -0.047903807,
+        "bS": -0.055534122,
+        "aL": -0.107253086,
+        "bL": 0.003815158,
+        "teePressure": 3.896562071,
+        "capInShort": -0.095807613,
+        "capReflShort": -0.047903807,
+        "tipShort": 3.85628858,
+        "capInLong": -0.012088477,
+        "capReflLong": -0.006044239,
+        "tipLong": 3.981867284
+      },
+      {
+        "tick": 17,
+        "aM": 0,
+        "bM": -0.103437929,
+        "aS": -0.047903807,
+        "bS": -0.055534122,
+        "aL": -0.107253086,
+        "bL": 0.003815158,
+        "teePressure": 3.896562071,
+        "capInShort": -0.055534122,
+        "capReflShort": -0.027767061,
+        "tipShort": 3.916698817,
+        "capInLong": -0.012088477,
+        "capReflLong": -0.006044239,
+        "tipLong": 3.981867284
+      },
+      {
+        "tick": 18,
+        "aM": 0,
+        "bM": -0.022540866,
+        "aS": -0.027767061,
+        "bS": 0.005226195,
+        "aL": -0.006044239,
+        "bL": -0.016496628,
+        "teePressure": 3.977459134,
+        "capInShort": -0.055534122,
+        "capReflShort": -0.027767061,
+        "tipShort": 3.916698817,
+        "capInLong": 0.003815158,
+        "capReflLong": 0.001907579,
+        "tipLong": 4.005722737
+      },
+      {
+        "tick": 19,
+        "aM": 0,
+        "bM": -0.022540866,
+        "aS": -0.027767061,
+        "bS": 0.005226195,
+        "aL": -0.006044239,
+        "bL": -0.016496628,
+        "teePressure": 3.977459134,
+        "capInShort": 0.005226195,
+        "capReflShort": 0.002613097,
+        "tipShort": 4.007839292,
+        "capInLong": 0.003815158,
+        "capReflLong": 0.001907579,
+        "tipLong": 4.005722737
+      },
+      {
+        "tick": 20,
+        "aM": 0,
+        "bM": 0.003013784,
+        "aS": 0.002613097,
+        "bS": 0.000400687,
+        "aL": 0.001907579,
+        "bL": 0.001106205,
+        "teePressure": 4.003013784,
+        "capInShort": 0.005226195,
+        "capReflShort": 0.002613097,
+        "tipShort": 4.007839292,
+        "capInLong": -0.016496628,
+        "capReflLong": -0.008248314,
+        "tipLong": 3.975255058
+      },
+      {
+        "tick": 21,
+        "aM": 0,
+        "bM": 0.003013784,
+        "aS": 0.002613097,
+        "bS": 0.000400687,
+        "aL": 0.001907579,
+        "bL": 0.001106205,
+        "teePressure": 4.003013784,
+        "capInShort": 0.000400687,
+        "capReflShort": 0.000200343,
+        "tipShort": 4.00060103,
+        "capInLong": -0.016496628,
+        "capReflLong": -0.008248314,
+        "tipLong": 3.975255058
+      }
+    ]
+  },
+  "compromise": {
+    "combo": {
+      "yShort": 1,
+      "yLong": 0.75
+    },
+    "metrics": {
+      "combo": {
+        "short": 1,
+        "long": 0.75
+      },
+      "yShort": 1,
+      "yLong": 0.75,
+      "horizon": 21,
+      "returnPeak": 0.64012021,
+      "mainReturnPeakAbs": 0.64012021,
+      "tipShort": {
+        "min": 3.607150064,
+        "max": 5.636363636
+      },
+      "tipLong": {
+        "min": 3.175978417,
+        "max": 6.231404959
+      },
+      "energyShort": 3.304700553,
+      "energyLong": 4.252810818,
+      "weakEnergy": 3.304700553,
+      "inBand21": true,
+      "energyMeet": true,
+      "compliant": true,
+      "tightShortOk": true,
+      "tightLongOk": false
+    },
+    "observableCosts": [
+      "long-branch tip peak 6.2314 exceeds the next-station 6.10 cap by 0.1314",
+      "main-return peak 0.6401 vs adopted 0.6343",
+      "weaker (short) branch energy 3.3047 vs adopted 2.7426 (gain 0.5621)"
+    ]
+  },
+  "tightened": {
+    "limits": {
+      "short": 5.9,
+      "long": 6.1
+    },
+    "adoptedShortMax": 5.5,
+    "adoptedLongMax": 6,
+    "adoptedPass": true,
+    "compromiseLongMax": 6.231404958677685,
+    "compromisePass": false
+  },
+  "clamps": {
+    "threshold": 5.8,
+    "receipts": [
+      {
+        "file": "records/clamp-receipt-a.json",
+        "receiptId": "RCPT-JC-483-A-SEND-LB-483-L-21CLK",
+        "station": {
+          "stationId": "CLAMP-A-483",
+          "serial": "JC-483-A",
+          "label": "Clamp bench A (甲台)"
+        },
+        "sendRef": {
+          "sendId": "SEND-LB-483-L-21CLK",
+          "runId": "TEE-GSB483-2-21CLK",
+          "sourceId": "GSB-483-2-SRC",
+          "branch": "long",
+          "branchSerial": "LB-483-L",
+          "upperLimit": 6.1,
+          "upperLimitQualified": true
+        },
+        "startupMark": {
+          "stationId": "CLAMP-A-483",
+          "serial": "JC-483-A",
+          "startupMarkTick": 8,
+          "markKind": "rising-plateau start marker",
+          "readingAtMark": 6,
+          "readMethod": "station marker read against the sealed send clock"
+        },
+        "startupMarkTick": 8,
+        "windowTicks": [
+          8,
+          9
+        ],
+        "windowReadings": [
+          {
+            "tick": 8,
+            "pressure": 6,
+            "meets58": true
+          },
+          {
+            "tick": 9,
+            "pressure": 6,
+            "meets58": true
+          }
+        ],
+        "bothAtLeast58": true,
+        "decision": "accepted",
+        "disposition": "Two consecutive real clocks including the start mark read >= 5.8; the long output is received into use.",
+        "firstInsufficientTickFromStartup": 10,
+        "firstInsufficientReading": 4.166666666666666
+      },
+      {
+        "file": "records/clamp-receipt-b.json",
+        "receiptId": "RCPT-JC-483-B-SEND-LB-483-L-21CLK",
+        "station": {
+          "stationId": "CLAMP-B-483",
+          "serial": "JC-483-B",
+          "label": "Clamp bench B (乙台)"
+        },
+        "sendRef": {
+          "sendId": "SEND-LB-483-L-21CLK",
+          "runId": "TEE-GSB483-2-21CLK",
+          "sourceId": "GSB-483-2-SRC",
+          "branch": "long",
+          "branchSerial": "LB-483-L",
+          "upperLimit": 6.1,
+          "upperLimitQualified": true
+        },
+        "startupMark": {
+          "stationId": "CLAMP-B-483",
+          "serial": "JC-483-B",
+          "startupMarkTick": 9,
+          "markKind": "confirmed-plateau start marker",
+          "readingAtMark": 6,
+          "readMethod": "station marker read against the sealed send clock"
+        },
+        "startupMarkTick": 9,
+        "windowTicks": [
+          9,
+          10
+        ],
+        "windowReadings": [
+          {
+            "tick": 9,
+            "pressure": 6,
+            "meets58": true
+          },
+          {
+            "tick": 10,
+            "pressure": 4.166666666666666,
+            "meets58": false
+          }
+        ],
+        "bothAtLeast58": false,
+        "decision": "pending-supplement",
+        "disposition": "The two-clock window straddles a sub-5.8 clock; readings are not aligned with the sealed source; hold for supplementation.",
+        "firstInsufficientTickFromStartup": 10,
+        "firstInsufficientReading": 4.166666666666666
+      }
+    ],
+    "sameSendId": true,
+    "firstInsufficientTick": 10
+  },
+  "artifacts": [
+    "records/original-sealed-run.json",
+    "records/source-witness.json",
+    "records/combo-enumeration.json",
+    "records/combo-enumeration.csv",
+    "records/tee-checkpoint.json",
+    "records/tee-run-final.json",
+    "records/tee-run-display.json",
+    "records/tee-run.csv",
+    "records/clamp-receipt-a.json",
+    "records/clamp-receipt-b.json",
+    "records/clamp-readings-a.csv",
+    "records/clamp-readings-b.csv",
+    "records/clamp-receipts-summary.csv",
+    "records/handover.json",
+    "records/tee-order-sheet.md",
+    "tee.html",
+    "src/tee.mjs",
+    "src/clamp.mjs",
+    "src/tee-app.mjs",
+    "tools/tee-shift.mjs",
+    "test/tee.test.mjs"
+  ]
+}

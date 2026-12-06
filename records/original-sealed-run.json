@@ -1,0 +1,62 @@
+{
+  "version": "surge-pipe/bench/v1",
+  "cap": "hard",
+  "id": "GSB-483-2-SRC",
+  "actions": [
+    [
+      "step",
+      1
+    ],
+    [
+      "step",
+      1
+    ],
+    [
+      "step",
+      1
+    ],
+    [
+      "step",
+      1
+    ],
+    [
+      "step",
+      0
+    ],
+    [
+      "step",
+      0
+    ],
+    [
+      "step",
+      0
+    ],
+    [
+      "step",
+      0
+    ],
+    [
+      "step",
+      0
+    ],
+    [
+      "step",
+      0
+    ],
+    [
+      "step",
+      0
+    ],
+    [
+      "step",
+      0
+    ],
+    [
+      "step",
+      0
+    ],
+    [
+      "seal"
+    ]
+  ]
+}

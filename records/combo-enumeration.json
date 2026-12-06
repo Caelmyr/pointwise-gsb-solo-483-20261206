@@ -1,0 +1,466 @@
+{
+  "version": "surge-combo-enumeration/v1",
+  "sourceId": "GSB-483-2-SRC",
+  "sourceFingerprint": "c202e0c35f32c7e38a85a6289855dbdb9f1fbc257d015f9b9987c9b5fba8ee80",
+  "choices": [
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "criteria": {
+    "band": [
+      3,
+      6.35
+    ],
+    "energyMin": 2.5,
+    "objectives": [
+      "min |bM| main return peak",
+      "max min(E_short,E_long)"
+    ]
+  },
+  "paretoFront": [
+    {
+      "short": 1,
+      "long": 0.75
+    },
+    {
+      "short": 1,
+      "long": 1
+    }
+  ],
+  "combos": [
+    {
+      "combo": {
+        "short": 0.25,
+        "long": 0.25
+      },
+      "yShort": 0.25,
+      "yLong": 0.25,
+      "horizon": 21,
+      "returnPeak": 0.8333333333333335,
+      "mainReturnPeakAbs": 0.8333333333333335,
+      "tipShort": {
+        "min": 3.1759259259259256,
+        "max": 7
+      },
+      "tipLong": {
+        "min": 2.0555555555555554,
+        "max": 7.500000000000001
+      },
+      "energyShort": 2.2898920706855717,
+      "energyLong": 4.349712754498696,
+      "weakEnergy": 2.2898920706855717,
+      "inBand21": false,
+      "energyMeet": false,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.25,
+        "long": 0.5
+      },
+      "yShort": 0.25,
+      "yLong": 0.5,
+      "horizon": 21,
+      "returnPeak": 0.6472303206997084,
+      "mainReturnPeakAbs": 0.6472303206997084,
+      "tipShort": {
+        "min": 3.215304634973523,
+        "max": 6.571428571428571
+      },
+      "tipLong": {
+        "min": 2.7480216576426493,
+        "max": 6.938775510204082
+      },
+      "energyShort": 1.6723303146758957,
+      "energyLong": 5.753862919421513,
+      "weakEnergy": 1.6723303146758957,
+      "inBand21": false,
+      "energyMeet": false,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.25,
+        "long": 0.75
+      },
+      "yShort": 0.25,
+      "yLong": 0.75,
+      "horizon": 21,
+      "returnPeak": 0.6796875,
+      "mainReturnPeakAbs": 0.6796875,
+      "tipShort": {
+        "min": 3.29742431640625,
+        "max": 6.25
+      },
+      "tipLong": {
+        "min": 3.16064453125,
+        "max": 6.53125
+      },
+      "energyShort": 1.2906262214953264,
+      "energyLong": 6.227830691247512,
+      "weakEnergy": 1.2906262214953264,
+      "inBand21": false,
+      "energyMeet": false,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.25,
+        "long": 1
+      },
+      "yShort": 0.25,
+      "yLong": 1,
+      "horizon": 21,
+      "returnPeak": 0.7307384545038866,
+      "mainReturnPeakAbs": 0.7307384545038866,
+      "tipShort": {
+        "min": 3.3838782197835697,
+        "max": 6
+      },
+      "tipLong": {
+        "min": 3.422496570644719,
+        "max": 6.222222222222222
+      },
+      "energyShort": 1.0325821248482312,
+      "energyLong": 6.32731710052894,
+      "weakEnergy": 1.0325821248482312,
+      "inBand21": true,
+      "energyMeet": false,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.5,
+        "long": 0.25
+      },
+      "yShort": 0.5,
+      "yLong": 0.25,
+      "horizon": 21,
+      "returnPeak": 0.7040816326530615,
+      "mainReturnPeakAbs": 0.7040816326530615,
+      "tipShort": {
+        "min": 3.3419482953531268,
+        "max": 6.571428571428571
+      },
+      "tipLong": {
+        "min": 2.157642648896293,
+        "max": 7.3061224489795915
+      },
+      "energyShort": 3.726758601459684,
+      "energyLong": 3.6093099930646986,
+      "weakEnergy": 3.6093099930646986,
+      "inBand21": false,
+      "energyMeet": true,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.5,
+        "long": 0.5
+      },
+      "yShort": 0.5,
+      "yLong": 0.5,
+      "horizon": 21,
+      "returnPeak": 0.65625,
+      "mainReturnPeakAbs": 0.65625,
+      "tipShort": {
+        "min": 3.3759765625,
+        "max": 6.25
+      },
+      "tipLong": {
+        "min": 2.76953125,
+        "max": 6.8125
+      },
+      "energyShort": 2.7882225018329336,
+      "energyLong": 4.930548549396917,
+      "weakEnergy": 2.7882225018329336,
+      "inBand21": false,
+      "energyMeet": true,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.5,
+        "long": 0.75
+      },
+      "yShort": 0.5,
+      "yLong": 0.75,
+      "horizon": 21,
+      "returnPeak": 0.6584362139917695,
+      "mainReturnPeakAbs": 0.6584362139917695,
+      "tipShort": {
+        "min": 3.42891708581009,
+        "max": 6
+      },
+      "tipLong": {
+        "min": 3.151577503429355,
+        "max": 6.444444444444445
+      },
+      "energyShort": 2.190266986679695,
+      "energyLong": 5.447939875485449,
+      "weakEnergy": 2.190266986679695,
+      "inBand21": false,
+      "energyMeet": false,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.5,
+        "long": 1
+      },
+      "yShort": 0.5,
+      "yLong": 1,
+      "horizon": 21,
+      "returnPeak": 0.6966,
+      "mainReturnPeakAbs": 0.6966,
+      "tipShort": {
+        "min": 3.48538,
+        "max": 5.8
+      },
+      "tipLong": {
+        "min": 3.4024,
+        "max": 6.159999999999999
+      },
+      "energyShort": 1.7772061287282077,
+      "energyLong": 5.617824302979734,
+      "weakEnergy": 1.7772061287282077,
+      "inBand21": true,
+      "energyMeet": false,
+      "compliant": false,
+      "tightShortOk": true,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.75,
+        "long": 0.25
+      },
+      "yShort": 0.75,
+      "yLong": 0.25,
+      "horizon": 21,
+      "returnPeak": 0.6796875,
+      "mainReturnPeakAbs": 0.6796875,
+      "tipShort": {
+        "min": 3.44683837890625,
+        "max": 6.25
+      },
+      "tipLong": {
+        "min": 2.29052734375,
+        "max": 7.09375
+      },
+      "energyShort": 4.652996279088884,
+      "energyLong": 3.0275978345691996,
+      "weakEnergy": 3.0275978345691996,
+      "inBand21": false,
+      "energyMeet": true,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.75,
+        "long": 0.5
+      },
+      "yShort": 0.75,
+      "yLong": 0.5,
+      "horizon": 21,
+      "returnPeak": 0.6666666666666666,
+      "mainReturnPeakAbs": 0.6666666666666666,
+      "tipShort": {
+        "min": 3.489197530864198,
+        "max": 6
+      },
+      "tipLong": {
+        "min": 2.814814814814815,
+        "max": 6.666666666666666
+      },
+      "energyShort": 3.555330324827281,
+      "energyLong": 4.260052305086394,
+      "weakEnergy": 3.555330324827281,
+      "inBand21": false,
+      "energyMeet": true,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.75,
+        "long": 0.75
+      },
+      "yShort": 0.75,
+      "yLong": 0.75,
+      "horizon": 21,
+      "returnPeak": 0.648,
+      "mainReturnPeakAbs": 0.648,
+      "tipShort": {
+        "min": 3.53128,
+        "max": 5.8
+      },
+      "tipLong": {
+        "min": 3.1575999999999995,
+        "max": 6.340000000000001
+      },
+      "energyShort": 2.8357032705234255,
+      "energyLong": 4.798246738386702,
+      "weakEnergy": 2.8357032705234255,
+      "inBand21": true,
+      "energyMeet": true,
+      "compliant": true,
+      "tightShortOk": true,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 0.75,
+        "long": 1
+      },
+      "yShort": 0.75,
+      "yLong": 1,
+      "horizon": 21,
+      "returnPeak": 0.6630950754729867,
+      "mainReturnPeakAbs": 0.6630950754729867,
+      "tipShort": {
+        "min": 3.571915883788365,
+        "max": 5.636363636363637
+      },
+      "tipLong": {
+        "min": 3.3908202991598935,
+        "max": 6.082644628099174
+      },
+      "energyShort": 2.328628171560177,
+      "energyLong": 5.01679007397261,
+      "weakEnergy": 2.328628171560177,
+      "inBand21": true,
+      "energyMeet": false,
+      "compliant": false,
+      "tightShortOk": true,
+      "tightLongOk": true
+    },
+    {
+      "combo": {
+        "short": 1,
+        "long": 0.25
+      },
+      "yShort": 1,
+      "yLong": 0.25,
+      "horizon": 21,
+      "returnPeak": 0.7078189300411522,
+      "mainReturnPeakAbs": 0.7078189300411522,
+      "tipShort": {
+        "min": 3.51716582837982,
+        "max": 6
+      },
+      "tipLong": {
+        "min": 2.428669410150892,
+        "max": 6.888888888888888
+      },
+      "energyShort": 5.251278052443569,
+      "energyLong": 2.567516043649348,
+      "weakEnergy": 2.567516043649348,
+      "inBand21": false,
+      "energyMeet": true,
+      "compliant": false,
+      "tightShortOk": false,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 1,
+        "long": 0.5
+      },
+      "yShort": 1,
+      "yLong": 0.5,
+      "horizon": 21,
+      "returnPeak": 0.672,
+      "mainReturnPeakAbs": 0.672,
+      "tipShort": {
+        "min": 3.56818,
+        "max": 5.8
+      },
+      "tipLong": {
+        "min": 2.8732,
+        "max": 6.52
+      },
+      "energyShort": 4.087886512499796,
+      "energyLong": 3.7099089282852287,
+      "weakEnergy": 3.7099089282852287,
+      "inBand21": false,
+      "energyMeet": true,
+      "compliant": false,
+      "tightShortOk": true,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 1,
+        "long": 0.75
+      },
+      "yShort": 1,
+      "yLong": 0.75,
+      "horizon": 21,
+      "returnPeak": 0.6401202103681443,
+      "mainReturnPeakAbs": 0.6401202103681443,
+      "tipShort": {
+        "min": 3.6071500642653573,
+        "max": 5.636363636363637
+      },
+      "tipLong": {
+        "min": 3.1759784167748104,
+        "max": 6.231404958677685
+      },
+      "energyShort": 3.3047005526700644,
+      "energyLong": 4.252810817930744,
+      "weakEnergy": 3.3047005526700644,
+      "inBand21": true,
+      "energyMeet": true,
+      "compliant": true,
+      "tightShortOk": true,
+      "tightLongOk": false
+    },
+    {
+      "combo": {
+        "short": 1,
+        "long": 1
+      },
+      "yShort": 1,
+      "yLong": 1,
+      "horizon": 21,
+      "returnPeak": 0.6342592592592593,
+      "mainReturnPeakAbs": 0.6342592592592593,
+      "tipShort": {
+        "min": 3.6400462962962963,
+        "max": 5.5
+      },
+      "tipLong": {
+        "min": 3.388888888888889,
+        "max": 6
+      },
+      "energyShort": 2.742577207155982,
+      "energyLong": 4.503824964043931,
+      "weakEnergy": 2.742577207155982,
+      "inBand21": true,
+      "energyMeet": true,
+      "compliant": true,
+      "tightShortOk": true,
+      "tightLongOk": true
+    }
+  ]
+}
