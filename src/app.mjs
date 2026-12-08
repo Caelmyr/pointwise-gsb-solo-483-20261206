@@ -92,3 +92,8 @@ $('dock').onclick=()=>attempt(()=>{session=perform(session,['dock',$('branch').v
 $('read').onclick=()=>attempt(()=>{session=perform(session,['read']);});
 $('return-csv').onclick=()=>download(returnCsv(session.receiver),'text/csv','return-trace.csv');
 render();
+
+// Read-only bridge so the piston gate can reuse the exact Hard-cap trace the
+// operator just ran in this same ordinary homepage (the exported file path is
+// the primary source; this is the in-page equivalent).
+window.SurgePipeBench=Object.freeze({getSession:()=>session});

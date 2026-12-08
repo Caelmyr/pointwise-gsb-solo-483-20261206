@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surge Pipe</title><link rel="stylesheet" href="bench.css"><script type="module" src="src/app.mjs"></script></head>
-<body><header class="mast"><strong><span aria-hidden="true">⇄</span> Surge Pipe</strong><div class="actions"><button id="save">Save run</button><button id="reopen">Reopen saved run</button><button id="file">Export run</button><label for="open" class="file">Open run file</label><input id="open" type="file" accept=".json,application/json"></div></header>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Surge Pipe · 活塞发电通行</title><link rel="stylesheet" href="bench.css"><script type="module" src="src/app.mjs"></script><script type="module" src="src/gate-app.mjs"></script></head>
+<body><header class="mast"><strong><span aria-hidden="true">⇄</span> Surge Pipe</strong><div class="actions"><a class="mast-link" href="#gate-lab">活塞发电通行</a><button id="save">Save run</button><button id="reopen">Reopen saved run</button><button id="file">Export run</button><label for="open" class="file">Open run file</label><input id="open" type="file" accept=".json,application/json"></div></header>
 <main><section class="lead"><h1>Pressure wave bench</h1><p>Set a far cap and feed the pipe one clock at a time. Forward and returning pressure pulses take three clocks to cross the pipe.</p></section>
 <div class="layout"><section class="scope"><h2>Live pipe</h2><p id="mount-label"></p><canvas id="pipe" width="680" height="290" role="img" aria-label="Forward and returning pressure waves at four pipe positions"></canvas>
 <div class="metrics"><div><small>Clock</small><b id="clock"></b></div><div><small>Total feed</small><b id="volume"></b></div><div><small>Last feed</small><b id="last"></b></div><div><small>Far peak</small><b id="peak"></b></div></div>
@@ -8,5 +8,114 @@
 <section class="drive"><h2>Feed rack</h2><label for="cap">Far cap</label><select id="cap"><option value="hard">Hard cap</option><option value="relief">Relief cap</option></select><button id="mount">Remount pipe</button><p>Feed is available during the first four clocks.</p><div class="actions" id="strokes"></div><p id="status" role="status"></p></section>
 <section><h2>End readings</h2><div class="scroll"><table><thead><tr><th>Clock</th><th>Feed</th><th>Forward</th><th>Backward</th><th>Inlet</th><th>Far end</th></tr></thead><tbody id="pipe-rows"></tbody></table></div></section>
 <section><h2>Independent return</h2><p class="key" id="seal-key"></p><label for="branch">Return branch</label><select id="branch"><option value="short">Short return</option><option value="long">Long return</option><option value="unknown">Unread return ruler</option></select><div class="actions"><button id="dock">Fit return</button><button id="read">Advance return clock</button><button id="return-csv">Export return CSV</button></div><p id="return-status"></p>
-<div class="scroll"><table><thead><tr><th>Clock</th><th>Direct</th><th>First echo</th><th>Pressure</th></tr></thead><tbody id="return-rows"></tbody></table></div></section></div></main>
+<div class="scroll"><table><thead><tr><th>Clock</th><th>Direct</th><th>First echo</th><th>Pressure</th></tr></thead><tbody id="return-rows"></tbody></table></div></section></div>
+
+<section id="gate-lab" class="gate-lab" aria-labelledby="gate-title">
+  <div class="gate-head">
+    <div>
+      <h2 id="gate-title">活塞发电通行 <span class="gate-sub">Piston generator passage</span></h2>
+      <p class="gate-rule">在普通入口先装 <b>Hard cap</b>，真实四次 <b>Feed 1</b>、再九次 <b>Wait one clock</b>，用 <b>Export run</b> 取得十三钟原档；本关只复演这份「四拍各 1 后零送料」的真实时序与具名原源。另装一条同尺寸新管（一程三钟、入口压力反射 −1/2），末端改为发电弹簧活塞——新反馈全部来自活塞自身的真实返波，绝不拿旧硬帽的 1/2 固定返波或旧远端压力当输入。</p>
+    </div>
+    <div class="gate-source-bar">
+      <span class="gate-source-label" id="gate-source-label">尚未载入十三钟原档</span>
+      <div class="actions">
+        <button id="gate-use-bench" type="button">用当前 Hard 原档装新管</button>
+        <label for="gate-source-file" class="file">载入 Export run 原档</label>
+        <input id="gate-source-file" type="file" accept=".json,application/json">
+      </div>
+    </div>
+  </div>
+
+  <div class="gate-grid">
+    <div class="gate-stage">
+      <canvas id="gate-canvas" role="img" aria-label="活塞发电通行现场"></canvas>
+      <div class="gate-metrics">
+        <div><small>当前钟</small><b id="gate-clock">—</b></div>
+        <div><small>阻尼 c</small><b id="gate-c-metric">—</b></div>
+        <div><small>活塞 x</small><b id="gate-x">—</b></div>
+        <div><small>末速 v</small><b id="gate-v">—</b></div>
+        <div><small>发电累计</small><b id="gate-g">—</b></div>
+        <div><small>电池可用余额</small><b id="gate-balance">—</b></div>
+        <div><small>峰值 x / 内闸</small><b id="gate-maxx">—</b></div>
+      </div>
+      <div class="gate-player-line"><span id="gate-player">玩家：未装管</span><span id="gate-verdict" class="gate-verdict">状态：等待原档</span></div>
+      <div class="actions gate-main-actions">
+        <button id="gate-step" type="button" class="primary">走一钟（复演送料）</button>
+        <button id="gate-save" type="button">下载本局存档</button>
+        <label for="gate-open-file" class="file">冷开活塞局存档</label>
+        <input id="gate-open-file" type="file" accept=".json,application/json">
+        <button id="gate-local-save" type="button">存本机</button>
+        <button id="gate-local-open" type="button">开本机存局</button>
+        <button id="gate-reset" type="button">同原档另开新局</button>
+      </div>
+      <p id="gate-status" class="gate-status" role="status"></p>
+    </div>
+
+    <aside class="gate-controls">
+      <fieldset class="gate-box c-box">
+        <legend>阻尼输入（连续 c ∈ [0,4]）</legend>
+        <label for="gate-c">c 可键入任意小数；首次走钟后本局锁定，不能重置实波、电池或玩家</label>
+        <input id="gate-c" type="number" min="0" max="4" step="any" value="0.7" inputmode="decimal">
+        <div class="actions c-presets">
+          <button type="button" class="c-preset" data-c="0.5">c=0.5</button>
+          <button type="button" class="c-preset" data-c="0.7">c=0.7</button>
+          <button type="button" class="c-preset" data-c="0.66">c=0.66</button>
+          <button type="button" class="c-preset" data-c="1">c=1</button>
+          <button type="button" class="c-preset" data-c="4">c=4</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="gate-box doors-box">
+        <legend>两道门：开门与穿门分开操作</legend>
+        <div class="door-row" data-door="mech">
+          <div class="door-actions">
+            <button id="gate-open-mech" type="button" class="mech-btn">开机械门</button>
+            <button id="gate-pass-mech" type="button">穿机械门</button>
+          </div>
+          <p id="gate-mech-state" class="door-state">未装管</p>
+        </div>
+        <div class="door-row" data-door="elec">
+          <div class="door-actions">
+            <button id="gate-open-elec" type="button" class="elec-btn">开电门（一次扣 2.7）</button>
+            <button id="gate-pass-elec" type="button">穿电门</button>
+          </div>
+          <p id="gate-elec-state" class="door-state">未装管</p>
+        </div>
+        <p class="gate-hint">机械门只认<b>当前实际 x ≥ 2.75</b>；打开后单向棘爪永久保持，活塞回落门仍开；没在行程足够时开过，不能凭历史最大 x 补开。电门只认<b>当前余额 ≥ 2.7</b>，真开一次扣 2.7，已开不再扣。两门可先开未穿；只有真穿过已开门才把唯一玩家送入对应走廊并记录到达钟，第一次穿门即承诺出口。</p>
+      </fieldset>
+
+      <fieldset class="gate-box strategy-box">
+        <legend>策略工作台（声明 → 采用 → 逐钟实际执行）</legend>
+        <label class="strategy-card adopted" data-policy="mech-first">
+          <input type="radio" name="gate-strategy" value="mech-first" checked>
+          <span><b>默认策略《机械先行·实况资格》</b><br>逐钟推进；当前 x≥2.75 即开机械门并穿过（c=.7 第 7 钟 x≈2.791322565）；机械行程不可达时改等电池，余额≥2.7 真扣开电门并穿过（c=1 第 12 钟）。</span>
+        </label>
+        <label class="strategy-card" data-policy="elec-wait">
+          <input type="radio" name="gate-strategy" value="elec-wait">
+          <span><b>另一策略《同源电门等待》</b><br>同一原档、同一连续 c，不碰机械门；c=.7 时第 26 钟发电才首达 2.7，届时真扣电进电走廊——保留这条合法分支。</span>
+        </label>
+        <div class="actions strategy-actions">
+          <button id="gate-adopt" type="button">采用所选策略</button>
+          <button id="gate-run-strategy" type="button" class="primary">逐钟执行策略</button>
+          <button id="gate-stop-strategy" type="button" disabled>停止</button>
+        </div>
+        <p id="gate-strategy-status" class="key strategy-status"></p>
+        <div id="gate-preview" class="gate-preview" aria-live="polite"></div>
+      </fieldset>
+    </aside>
+  </div>
+
+  <details class="gate-ledger">
+    <summary>逐钟波与活塞台账（f 入口发射 · a 到端入射 · b 活塞返波 · vm 中点速度 · x/v 新状态 · 发电增量 · 累计电量）</summary>
+    <div class="scroll gate-scroll">
+      <table class="gate-table">
+        <thead><tr><th>钟 t</th><th>送料 u</th><th>a=f(t−3)</th><th>vm</th><th>x 新</th><th>v 新</th><th>b=a−vm</th><th>f=u−b(t−3)/2</th><th>发电 c·vm²</th><th>发电累计</th></tr></thead>
+        <tbody id="gate-rows"></tbody>
+      </table>
+    </div>
+  </details>
+
+  <p class="gate-rule-note">教学规则声明：本关使用归一钟长 1 的隐式中点离散力学（m=1，弹簧 k=.5，波阻抗 Z=1；x 以原平衡点向上为正，x、v 初值 0，静重由预载平衡，能量 E=v²/2+x²/4），不宣称任意连续流体。每钟：a_t=f_(t−3)；vm=(2v+2a_t−x/2)/(3.25+c)；v′=2vm−v；x′=x+vm；b_t=a_t−vm；f_t=u_t−b_(t−3)/2；发电增量 c·vm² 实加电池；逐钟满足 (E′−E)+发电=a_t²−b_t²。只走 30 钟，每钟后才能操作门；拒绝操作不动钟、波、电池、门和位置。胜局条件：真实摆程曾到共同内闸行程 2.4，且唯一玩家真走进某个已开出口；预演不计通行。</p>
+</section>
+</main>
 </body></html>

@@ -11,3 +11,63 @@ select{margin:0 6px 9px 0}section label{display:block;font-size:13px;margin:0 0 
 canvas{width:100%;display:block;border:1px solid var(--edge);border-radius:6px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}.metrics div{background:#18212b;padding:6px 8px;border-radius:5px;min-width:0;overflow-wrap:anywhere}.metrics small,.metrics b{display:block}.metrics small{color:var(--soft);font-size:11px}.metrics b{font-size:17px;font-variant-numeric:tabular-nums}
 #return-status{margin:12px 0}.scroll{max-height:280px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:6px 5px;border-bottom:1px solid #394757;text-align:left}th{background:#303d4b;position:sticky;top:0}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.mast{flex-direction:column;align-items:start;gap:7px}.mast .actions{gap:5px}.mast .actions>*{padding:6px 7px;font-size:12px}main{padding:14px 10px 27px}.layout section{padding:12px}.metrics b{font-size:14px}}
+
+/* ===== Piston generator passage (added game on the ordinary homepage) ===== */
+.mast-link{border:1px solid #69778a;background:#313c49;color:#f7e6d6;border-radius:5px;padding:7px 9px;font:inherit;font-size:13px;font-weight:650;text-decoration:none;white-space:nowrap}
+.mast-link:hover{background:#445364}
+.mast-link:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.gate-lab{background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:18px;margin-top:18px;min-width:0}
+.gate-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.gate-head h2{font-size:22px;margin:0 0 8px;letter-spacing:-.02em}
+.gate-sub{font-size:13px;color:var(--soft);font-weight:600;letter-spacing:0}
+.gate-rule{max-width:78ch;margin:0;font-size:13.5px;line-height:1.55}
+.gate-source-bar{display:flex;flex-direction:column;gap:7px;align-items:flex-end;min-width:min(100%,340px)}
+.gate-source-label{font-family:monospace;font-size:12px;color:var(--amber);overflow-wrap:anywhere;text-align:right}
+.gate-source-bar .actions{justify-content:flex-end}
+.gate-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,1fr);gap:16px;align-items:start}
+.gate-stage{min-width:0}
+#gate-canvas{width:100%;display:block;border:1px solid var(--edge);border-radius:8px;background:#121a24;touch-action:manipulation}
+.gate-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px;margin:10px 0}
+.gate-metrics div{background:#18212b;padding:6px 8px;border-radius:5px;min-width:0;overflow-wrap:anywhere}
+.gate-metrics small,.gate-metrics b{display:block}.gate-metrics small{color:var(--soft);font-size:11px}.gate-metrics b{font-size:15px;font-variant-numeric:tabular-nums;word-break:break-all}
+.gate-player-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:700;margin:2px 0 10px}
+.gate-verdict{color:var(--green,#7fd08a)}
+.gate-main-actions{margin:4px 0 0}
+.gate-status{min-height:1.5em;margin:10px 0 0;font-size:13.5px;color:var(--amber)}
+.gate-status[data-tone="error"]{color:#ff9d8f}
+.gate-status[data-tone="ok"]{color:#9fe6ac}
+#gate-source-file,#gate-open-file{width:0;height:0;position:absolute;opacity:0}
+.file:has(+ #gate-source-file:focus-visible),.file:has(+ #gate-open-file:focus-visible){outline:2px solid var(--amber);outline-offset:2px}
+.gate-controls{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gate-box{border:1px solid var(--edge);border-radius:9px;padding:12px 13px 13px;margin:0;background:#18212b;min-width:0}
+.gate-box legend{font-size:14px;font-weight:800;color:var(--text,#f7e6d6);padding:0 6px}
+.c-box label{display:block;font-size:12.5px;color:var(--soft);margin:2px 0 7px;line-height:1.45}
+#gate-c{width:130px;max-width:100%;margin:0 8px 8px 0;font-variant-numeric:tabular-nums}
+.c-presets{gap:6px}.c-preset{padding:5px 8px;font-size:12px}
+.door-row{border-top:1px solid #394757;padding:10px 0 4px}
+.door-row:first-of-type{border-top:0;padding-top:2px}
+.door-actions{display:flex;flex-wrap:wrap;gap:7px}
+.door-actions button{font-size:12.5px;padding:7px 10px}
+.mech-btn{border-color:#b9823f;background:#4a3820}.mech-btn:hover{background:#5d4626}
+.elec-btn{border-color:#4f8f97;background:#1f3a40}.elec-btn:hover{background:#284a52}
+.door-state{margin:7px 0 2px;font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums;min-height:2.6em}
+.gate-hint{font-size:12px;color:var(--soft);margin:8px 0 0;line-height:1.5}
+.strategy-card{display:flex;gap:9px;align-items:flex-start;border:1px solid #394757;border-radius:8px;padding:9px 10px;margin:8px 0;background:#1d2733;cursor:pointer;font-size:12.5px;line-height:1.5;color:var(--soft)}
+.strategy-card input{margin-top:3px;accent-color:var(--amber);flex:none}
+.strategy-card b{color:var(--text,#f7e6d6)}
+.strategy-card.adopted{border-color:var(--amber);box-shadow:inset 0 0 0 1px rgba(233,170,98,.35);background:#242d38}
+.strategy-actions{margin:8px 0 6px}
+.strategy-status{font-size:12px;margin:6px 0}
+.gate-preview{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.preview-line{font-size:11.5px;line-height:1.5;color:var(--soft);background:#141d27;border:1px solid #2c3a4a;border-radius:6px;padding:7px 9px;margin:0;overflow-wrap:anywhere}
+.gate-ledger{margin-top:14px;border:1px solid var(--edge);border-radius:9px;background:#18212b;padding:10px 12px}
+.gate-ledger summary{cursor:pointer;font-size:14px;font-weight:800;padding:4px 0}
+.gate-scroll{max-height:320px;margin-top:8px}
+.gate-table{font-size:12px}
+.gate-table th{position:sticky;top:0;z-index:1;white-space:nowrap}
+.gate-table td{white-space:nowrap}
+.gate-table tr.anchor-row td{background:rgba(233,170,98,.14)}
+.gate-rule-note{font-size:12px;color:var(--soft);margin:14px 2px 0;line-height:1.65}
+@media(max-width:960px){.gate-grid{grid-template-columns:1fr}.gate-source-bar{align-items:flex-start;min-width:0}.gate-source-label{text-align:left}.gate-source-bar .actions{justify-content:flex-start}}
+@media(max-width:700px){.gate-lab{padding:12px;margin-top:12px}.gate-head h2{font-size:19px}.gate-rule{font-size:12.5px}.gate-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.gate-metrics b{font-size:14px}.gate-main-actions .file,.gate-main-actions button{padding:7px 8px;font-size:12px}.gate-box{padding:10px}.gate-table{font-size:11px}}
+@media(max-width:390px){.gate-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.gate-metrics div{padding:5px 7px}.gate-player-line{font-size:12.5px}.door-actions button{flex:1 1 auto}.strategy-actions button{flex:1 1 auto}}
